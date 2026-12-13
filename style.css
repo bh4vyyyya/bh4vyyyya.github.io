@@ -378,6 +378,7 @@ h1::after {
   border: none;
   outline: none;
   background: transparent !important;
+  touch-action: none;
 }
 
 #tv-stage canvas {
@@ -386,6 +387,169 @@ h1::after {
   height: 100% !important;
   outline: none;
   background: transparent !important;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   ARCADE MOBILE TOUCH CONTROLS
+   Tactile virtual arcade controls for touch visits & mobile screens.
+   ========================================================================== */
+
+.tv-touch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+  margin: 16px auto 0;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Hide on desktop with fine pointer (mouse) and wide screens */
+@media (pointer: fine) and (min-width: 861px) {
+  .tv-touch-controls {
+    display: none;
+  }
+}
+
+.touch-cluster-left,
+.touch-cluster-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-cluster-dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.touch-dpad-row {
+  display: flex;
+  gap: 4px;
+}
+
+.touch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  touch-action: manipulation;
+}
+
+.touch-btn:active,
+.touch-btn.is-pressed {
+  background: rgba(232, 163, 61, 0.18);
+  border-color: var(--amber);
+  color: var(--amber);
+  transform: scale(0.92);
+}
+
+/* Directional D-Pad buttons */
+.touch-dir {
+  width: 44px;
+  height: 40px;
+  font-size: 1rem;
+  color: var(--text-dim);
+}
+
+.touch-dir:active,
+.touch-dir.is-pressed {
+  color: var(--amber);
+}
+
+/* Big tactile action button */
+.touch-btn-action {
+  width: 76px;
+  height: 68px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--amber-dim);
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-btn-action:active,
+.touch-btn-action.is-pressed {
+  background: var(--amber);
+  color: #0B0C0E;
+  border-color: var(--amber);
+  transform: scale(0.92);
+}
+
+/* Utility / Menu / Power Buttons */
+.touch-btn-nav,
+.touch-btn-pwr {
+  width: 58px;
+  height: 38px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.touch-btn-nav .btn-sub,
+.touch-btn-pwr .btn-sub {
+  font-size: 0.58rem;
+  color: var(--text-faint);
+}
+
+.touch-btn-pwr:active,
+.touch-btn-pwr.is-pressed {
+  border-color: #38D668;
+  color: #38D668;
+}
+
+@media (max-width: 480px) {
+  .tv-touch-controls {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .touch-dir {
+    width: 38px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  .touch-btn-action {
+    width: 64px;
+    height: 60px;
+    font-size: 0.76rem;
+  }
+  .touch-btn-nav,
+  .touch-btn-pwr {
+    width: 46px;
+    height: 34px;
+    font-size: 0.68rem;
+  }
 }
 
 /* ==========================================================================

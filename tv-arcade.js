@@ -484,8 +484,9 @@
 
       // Player paddle collision
       if (
+        this.ballSpeedX < 0 &&
         this.ballX <= 75 + this.paddleW &&
-        this.ballX >= 70 &&
+        this.ballX >= 65 &&
         this.ballY >= this.playerY &&
         this.ballY <= this.playerY + this.playerPaddleH
       ) {
@@ -497,8 +498,9 @@
 
       // CPU paddle collision
       if (
+        this.ballSpeedX > 0 &&
         this.ballX >= 565 - this.paddleW &&
-        this.ballX <= 570 &&
+        this.ballX <= 575 &&
         this.ballY >= this.cpuY &&
         this.ballY <= this.cpuY + this.cpuPaddleH
       ) {
@@ -655,7 +657,7 @@
       this.aliens.forEach(a => {
         if (!a.alive) return;
         a.x += this.alienDir * this.alienSpeed;
-        if (a.x < 70 || a.x > 570) {
+        if ((a.x < 70 && this.alienDir < 0) || (a.x > 570 && this.alienDir > 0)) {
           changeDir = true;
         }
       });
@@ -925,6 +927,18 @@
     } else if (tvState === 'MATRIX') {
       matrixGame.update();
       matrixGame.draw();
+    }
+
+    // Dynamic touch action button label
+    if (tick % 10 === 0) {
+      const actTxt = document.querySelector('.btn-action-text');
+      if (actTxt) {
+        if (tvState === 'DEFENDER') actTxt.textContent = (defenderGame.gameOver || defenderGame.victory) ? 'RETRY' : 'FIRE';
+        else if (tvState === 'SNAKE') actTxt.textContent = snakeGame.gameOver ? 'RETRY' : 'ACTION';
+        else if (tvState === 'PONG') actTxt.textContent = pongGame.gameOver ? 'RETRY' : 'ACTION';
+        else if (tvState === 'MENU') actTxt.textContent = 'PLAY';
+        else actTxt.textContent = 'ACTION';
+      }
     }
 
     // CRT Scanlines overlay
@@ -1374,7 +1388,65 @@
     if (cursor) cursor.classList.remove('is-hover');
   });
 
-  // Physical tactile button click dispatcher
+  // ---------------------------------------------------------------------------
+  // 4.5. TOUCH GESTURE TRACKING & INTERACTIVE TAP DISPATCHER
+  // ---------------------------------------------------------------------------
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isTouchingScreen = false;
+
+  container.addEventListener('pointerdown', (e) => {
+    getAudioContext();
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+    isTouchingScreen = true;
+  });
+
+  window.addEventListener('pointerup', () => {
+    isTouchingScreen = false;
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!isTouchingScreen || e.pointerType === 'mouse') return;
+    if (tvState === 'MENU' || !isPoweredOn) return;
+
+    const dx = e.clientX - touchStartX;
+    const dy = e.clientY - touchStartY;
+
+    // Snake continuous swipe steering
+    if (tvState === 'SNAKE' && Math.hypot(dx, dy) > 22) {
+      if (Math.abs(dx) > Math.abs(dy)) {
+        snakeGame.handleInput(dx > 0 ? 'ArrowRight' : 'ArrowLeft');
+      } else {
+        snakeGame.handleInput(dy > 0 ? 'ArrowDown' : 'ArrowUp');
+      }
+      touchStartX = e.clientX;
+      touchStartY = e.clientY;
+      if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
+      return;
+    }
+
+    // Direct continuous paddle drag for Pong and ship drag for Defender
+    if (isUsingThree && raycaster && camera) {
+      const rect = container.getBoundingClientRect();
+      mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouseVec.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      raycaster.setFromCamera(mouseVec, camera);
+      const intersects = raycaster.intersectObjects(interactiveObjects);
+      if (intersects.length > 0 && intersects[0].uv) {
+        const uv = intersects[0].uv;
+        if (tvState === 'PONG') {
+          const targetY = (1 - uv.y) * SCREEN_HEIGHT - pongGame.playerPaddleH / 2;
+          pongGame.playerY = Math.max(60, Math.min(420 - pongGame.playerPaddleH, targetY));
+        } else if (tvState === 'DEFENDER') {
+          const targetX = uv.x * SCREEN_WIDTH;
+          defenderGame.playerX = Math.max(80, Math.min(560, targetX));
+        }
+      }
+    }
+  });
+
+  // Physical tactile button & screen click / tap dispatcher
   container.addEventListener('click', (e) => {
     getAudioContext();
 
@@ -1402,9 +1474,12 @@
           return;
         }
 
+        const uv = intersects[0].uv;
+        const uvX = uv ? uv.x * SCREEN_WIDTH : SCREEN_WIDTH / 2;
+        const uvY = uv ? (1 - uv.y) * SCREEN_HEIGHT : SCREEN_HEIGHT / 2;
+
         if (tvState === 'MENU') {
-          if (intersects[0].uv) {
-            const uvY = (1 - intersects[0].uv.y) * SCREEN_HEIGHT;
+          if (uv) {
             if (uvY >= 140 && uvY <= 190) launchGame('SNAKE');
             else if (uvY >= 195 && uvY <= 245) launchGame('PONG');
             else if (uvY >= 250 && uvY <= 300) launchGame('DEFENDER');
@@ -1413,8 +1488,54 @@
           } else {
             launchGame('SNAKE');
           }
-        } else if (tvState === 'DEFENDER') {
-          defenderGame.handleInput(' ');
+        } else {
+          // In active games:
+          // 1. Tapping the top header bar returns to MENU
+          if (uvY <= 65) {
+            tvState = 'MENU';
+            sfx.menuBack();
+            return;
+          }
+
+          // 2. Tapping after Game Over / Victory instantly replays
+          if (tvState === 'SNAKE') {
+            if (snakeGame.gameOver) {
+              snakeGame.handleInput(' ');
+              return;
+            }
+            // Tap around head to steer
+            if (snakeGame.snake.length > 0) {
+              const headPixelX = snakeGame.offsetX + snakeGame.snake[0].x * snakeGame.cellW;
+              const headPixelY = snakeGame.offsetY + snakeGame.snake[0].y * snakeGame.cellH;
+              const dx = uvX - headPixelX;
+              const dy = uvY - headPixelY;
+              if (Math.abs(dx) > Math.abs(dy)) {
+                snakeGame.handleInput(dx > 0 ? 'ArrowRight' : 'ArrowLeft');
+              } else {
+                snakeGame.handleInput(dy > 0 ? 'ArrowDown' : 'ArrowUp');
+              }
+            }
+          } else if (tvState === 'PONG') {
+            if (pongGame.gameOver) {
+              pongGame.handleInput(' ');
+              return;
+            }
+            if (uvY < pongGame.playerY + pongGame.playerPaddleH / 2) {
+              pongGame.playerY = Math.max(60, pongGame.playerY - 45);
+            } else {
+              pongGame.playerY = Math.min(420 - pongGame.playerPaddleH, pongGame.playerY + 45);
+            }
+          } else if (tvState === 'DEFENDER') {
+            if (defenderGame.gameOver || defenderGame.victory) {
+              defenderGame.handleInput(' ');
+              return;
+            }
+            // Tap triggers laser shot
+            defenderGame.handleInput(' ');
+          } else if (tvState === 'MATRIX') {
+            tvState = 'MENU';
+            sfx.menuBack();
+          }
         }
       }
     }
@@ -1556,8 +1677,76 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // 7. TOUCH / MOBILE ON-SCREEN ARCADE CONTROLLER
+  // ---------------------------------------------------------------------------
+  function initTouchControls() {
+    const controls = document.getElementById('tv-touch-controls');
+    if (!controls) return;
+
+    function triggerKey(key) {
+      getAudioContext();
+      if (navigator.vibrate) {
+        try { navigator.vibrate(12); } catch (_) {}
+      }
+
+      if (key === 'Escape') {
+        if (tvState !== 'MENU') {
+          tvState = 'MENU';
+          sfx.menuBack();
+        }
+        return;
+      }
+      if (key === 'p' || key === 'P') {
+        togglePower();
+        return;
+      }
+
+      if (tvState === 'MENU') {
+        if (key === 'ArrowUp') cycleGame(-1);
+        else if (key === 'ArrowDown') cycleGame(1);
+        else if (key === ' ' || key === 'ArrowRight') launchGame('SNAKE');
+      } else if (tvState === 'SNAKE') {
+        snakeGame.handleInput(key);
+      } else if (tvState === 'PONG') {
+        pongGame.handleInput(key);
+      } else if (tvState === 'DEFENDER') {
+        defenderGame.handleInput(key);
+      } else if (tvState === 'MATRIX') {
+        if (key === ' ' || key === 'Escape') {
+          tvState = 'MENU';
+          sfx.menuBack();
+        }
+      }
+    }
+
+    controls.querySelectorAll('button').forEach(btn => {
+      const handlePress = (e) => {
+        e.preventDefault();
+        btn.classList.add('is-pressed');
+        const dir = btn.getAttribute('data-dir');
+        const act = btn.getAttribute('data-action');
+        if (dir) triggerKey(dir);
+        else if (act === 'menu') triggerKey('Escape');
+        else if (act === 'power') triggerKey('p');
+        else if (act === 'action') triggerKey(' ');
+      };
+
+      const handleRelease = (e) => {
+        e.preventDefault();
+        btn.classList.remove('is-pressed');
+      };
+
+      btn.addEventListener('pointerdown', handlePress);
+      btn.addEventListener('pointerup', handleRelease);
+      btn.addEventListener('pointercancel', handleRelease);
+      btn.addEventListener('pointerleave', handleRelease);
+    });
+  }
+
   // Boot
   initThreeScene();
+  initTouchControls();
   matrixGame.init();
   animate();
 })();

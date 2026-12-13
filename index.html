@@ -109,13 +109,40 @@
             <h2>arcade // retro_tv.exe</h2>
             <div class="arcade-hints">
                 <span>[TOGGLE / P] POWER</span>
-                <span>[1-4 / CLICK] SELECT GAME</span>
-                <span>[ARROWS/WASD] MOVE</span>
-                <span>[SPACE] ACTION</span>
-                <span>[ESC] MENU</span>
+                <span>[1-4 / CLICK] SELECT</span>
+                <span>[WASD / SWIPE] MOVE</span>
+                <span>[SPACE / TAP] ACTION</span>
+                <span>[ESC / TAP TOP] MENU</span>
             </div>
         </div>
         <div id="tv-stage"></div>
+        <div id="tv-touch-controls" class="tv-touch-controls" aria-label="Arcade Touch Controls">
+            <div class="touch-cluster-left">
+                <button type="button" class="touch-btn touch-btn-nav" data-action="menu" aria-label="Menu (ESC)">
+                    <span class="btn-label">ESC</span>
+                    <span class="btn-sub">MENU</span>
+                </button>
+                <button type="button" class="touch-btn touch-btn-pwr" data-action="power" aria-label="Power Toggle">
+                    <span class="btn-label">PWR</span>
+                    <span class="btn-sub">ON/OFF</span>
+                </button>
+            </div>
+
+            <div class="touch-cluster-dpad">
+                <button type="button" class="touch-btn touch-dir touch-btn-up" data-dir="ArrowUp" aria-label="Up">▲</button>
+                <div class="touch-dpad-row">
+                    <button type="button" class="touch-btn touch-dir touch-btn-left" data-dir="ArrowLeft" aria-label="Left">◄</button>
+                    <button type="button" class="touch-btn touch-dir touch-btn-down" data-dir="ArrowDown" aria-label="Down">▼</button>
+                    <button type="button" class="touch-btn touch-dir touch-btn-right" data-dir="ArrowRight" aria-label="Right">►</button>
+                </div>
+            </div>
+
+            <div class="touch-cluster-right">
+                <button type="button" class="touch-btn touch-btn-action" data-action="action" aria-label="Action / Fire / Retry">
+                    <span class="btn-action-text">ACTION</span>
+                </button>
+            </div>
+        </div>
     </div>
 </section>
 
