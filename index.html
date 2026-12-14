@@ -9,29 +9,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-pending');
+    }
+  </script>
 </head>
 <body id="top">
   <div class="page-shell">
     <header class="site-header">
-      <a href="/" class="brand">Bhavya Asoriya</a>
+      <a href="./" class="brand">Bhavya Asoriya</a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="/blogs">Blogs</a>
-        <a href="/about">About</a>
+        <a href="works/">Work</a>
+        <a href="blogs/">Blogs</a>
+        <a href="#about">About</a>
       </nav>
     </header>
 
     <main class="main-content">
-      <section class="hero rise" style="--i: 0;">
+      <section class="hero">
         <canvas
-          id="egg-canvas"
-          class="egg-canvas"
-          width="60"
-          height="72"
+          id="globe-canvas"
+          class="globe-canvas"
+          width="152"
+          height="152"
           role="img"
           tabindex="0"
-          aria-label="bhavyyyya pixel egg — click to toggle"
-          title="Click to hatch"
+          aria-label="Interactive 3D particle globe — click to pulse"
+          title="Click to pulse"
         ></canvas>
         <div class="hero-copy">
           <h1>Computer engineering student at MSU, building graphics and systems.</h1>
@@ -211,12 +216,12 @@
             >
               <span class="thumb-mat" aria-hidden="true">
                 <svg class="thumb-svg thumb-svg--window" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="8" width="424" height="314" rx="6" fill="#1a1717" stroke="#2e2a2a" stroke-width="1"/>
+                  <rect x="8" y="8" width="424" height="314" rx="6" fill="#141517" stroke="#282a2e" stroke-width="1"/>
                   <rect x="34" y="34" width="76" height="7" rx="2" fill="#e9e9e6"/>
                   <rect x="326" y="34" width="24" height="6" rx="2" fill="#62625e"/>
                   <rect x="358" y="34" width="24" height="6" rx="2" fill="#62625e"/>
                   <rect x="390" y="34" width="24" height="6" rx="2" fill="#62625e"/>
-                  <rect x="34" y="82" width="28" height="34" rx="2" fill="#2e2a2a"/>
+                  <rect x="34" y="82" width="28" height="34" rx="2" fill="#282a2e"/>
                   <circle cx="48" cy="99" r="9" fill="#e9e9e6" opacity="0.85"/>
                   <rect x="74" y="88" width="188" height="7" rx="2" fill="#e9e9e6"/>
                   <rect x="74" y="103" width="224" height="6" rx="2" fill="#62625e"/>
@@ -227,7 +232,7 @@
                   <rect x="196" y="196" width="22" height="6" rx="2" fill="#62625e"/>
                   <rect x="34" y="216" width="84" height="6" rx="2" fill="#62625e"/>
                   <rect x="196" y="216" width="22" height="6" rx="2" fill="#62625e"/>
-                  <rect x="246" y="174" width="166" height="120" rx="2" fill="#232020"/>
+                  <rect x="246" y="174" width="166" height="120" rx="2" fill="#1d1f22"/>
                 </svg>
               </span>
               <span class="work-meta">

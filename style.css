@@ -1,10 +1,10 @@
 :root {
-  --color-background: #1a1717;
+  --color-background: #141517;
   --color-foreground: #e9e9e6;
   --color-muted: #9b9b96;
   --color-faint: #62625e;
-  --color-mat: #232020;
-  --color-border: #2e2a2a;
+  --color-mat: #1d1f22;
+  --color-border: #282a2e;
   --color-accent: #ff5722;
   --color-accent-light: #ff7a50;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -83,7 +83,10 @@ a {
 }
 
 .brand {
+  font-size: 18px;
   font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--color-foreground);
 }
 
@@ -124,6 +127,49 @@ a {
 }
 
 /* ==========================================================================
+   Startup Intro Choreography
+   ========================================================================== */
+
+html.intro-pending .site-header,
+html.intro-pending .hero-copy,
+html.intro-pending .section-block,
+html.intro-pending .site-footer {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+html.intro-pending .globe-canvas {
+  opacity: 0;
+}
+
+html.intro-pending .rise {
+  animation: none;
+}
+
+html.intro-revealed .site-header,
+html.intro-revealed .hero-copy,
+html.intro-revealed .section-block,
+html.intro-revealed .site-footer {
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.intro-revealed .site-header { transition-delay: 0ms; }
+html.intro-revealed .hero-copy { transition-delay: 70ms; }
+html.intro-revealed #work { transition-delay: 140ms; }
+html.intro-revealed #about { transition-delay: 210ms; }
+html.intro-revealed .site-footer { transition-delay: 270ms; }
+
+.intro-globe-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  pointer-events: none;
+  display: block;
+}
+
+/* ==========================================================================
    Hero
    ========================================================================== */
 
@@ -131,16 +177,17 @@ a {
   margin-top: 80px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
-.egg-canvas {
-  width: 60px;
-  height: 72px;
+.globe-canvas {
+  width: 76px;
+  height: 76px;
+  margin: -14px;
   flex-shrink: 0;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  display: block;
   cursor: pointer;
+  user-select: none;
 }
 
 .hero-copy h1 {
