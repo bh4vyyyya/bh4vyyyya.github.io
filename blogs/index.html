@@ -4,23 +4,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blogs — Bhavya Asoriya</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141517' stroke='%23282a2e'/%3E%3Ccircle cx='16' cy='10' r='1.3' fill='%23e9e9e6'/%3E%3Ccircle cx='11' cy='14' r='1.2' fill='%23e9e9e6'/%3E%3Ccircle cx='21' cy='13' r='1.4' fill='%23ff4b3a'/%3E%3Ccircle cx='16' cy='17' r='1.4' fill='%23e9e9e6'/%3E%3Ccircle cx='12' cy='21' r='1.2' fill='%239b9b96'/%3E%3Ccircle cx='20' cy='21' r='1.3' fill='%23e9e9e6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-pending');
+      try {
+        const raw = sessionStorage.getItem('bhavyyyya-globe-handoff');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data && Date.now() - data.ts < 5000) {
+            document.documentElement.classList.add('intro-handoff');
+          }
+        }
+      } catch {}
+    }
+  </script>
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <a href="../" class="brand">Bhavya Asoriya</a>
+      <div class="site-brand">
+        <canvas
+          id="globe-canvas"
+          class="globe-canvas"
+          width="224"
+          height="224"
+          role="img"
+          tabindex="0"
+          aria-label="Interactive 3D particle globe — click to pulse"
+          title="Click to pulse"
+        ></canvas>
+        <div class="brand-copy">
+          <a href="../" class="brand">Bhavya Asoriya</a>
+          <p class="brand-sub">Computer Engineer &amp; CGI artist</p>
+        </div>
+      </div>
       <nav class="site-nav" aria-label="Primary">
-        <a href="../works/">Work</a>
         <a href="./" aria-current="page">Blogs</a>
         <a href="../#about">About</a>
       </nav>
     </header>
 
-    <main class="main-content"></main>
+    <main class="main-content">
+      <section class="section-block section-narrow" aria-labelledby="blogs-heading">
+        <h1 id="blogs-heading" class="section-heading">Blogs</h1>
+
+        <div class="dim-list">
+          <a href="14-Des/index.html" class="dim-row dim-row--recent">
+            <span class="dim-date">14 Dec</span>
+            <span class="dim-title">A Little Corner of the Internet</span>
+          </a>
+        </div>
+      </section>
+    </main>
 
     <footer class="site-footer">
       <p class="footer-links">
@@ -34,5 +74,7 @@
       </p>
     </footer>
   </div>
+
+  <script src="../script.js"></script>
 </body>
 </html>

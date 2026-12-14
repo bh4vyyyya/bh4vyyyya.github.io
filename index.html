@@ -3,315 +3,269 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhavya Asoriya</title>
+  <title>bh4vyyyya - Bhavya Asoriya</title>
   <meta name="description" content="Computer engineering student at MSU, building graphics tools, games, and networking experiments.">
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141517' stroke='%23282a2e'/%3E%3Ccircle cx='16' cy='10' r='1.3' fill='%23e9e9e6'/%3E%3Ccircle cx='11' cy='14' r='1.2' fill='%23e9e9e6'/%3E%3Ccircle cx='21' cy='13' r='1.4' fill='%23ff4b3a'/%3E%3Ccircle cx='16' cy='17' r='1.4' fill='%23e9e9e6'/%3E%3Ccircle cx='12' cy='21' r='1.2' fill='%239b9b96'/%3E%3Ccircle cx='20' cy='21' r='1.3' fill='%23e9e9e6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@1&family=Italianno&family=Pixelify+Sans:wght@500&family=Press+Start+2P&family=Silkscreen&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-pending');
+      try {
+        const raw = sessionStorage.getItem('bhavyyyya-globe-handoff');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data && Date.now() - data.ts < 5000) {
+            document.documentElement.classList.add('intro-handoff');
+          }
+        }
+      } catch {}
     }
   </script>
 </head>
 <body id="top">
   <div class="page-shell">
     <header class="site-header">
-      <a href="./" class="brand">Bhavya Asoriya</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="works/">Work</a>
-        <a href="blogs/">Blogs</a>
-        <a href="#about">About</a>
-      </nav>
-    </header>
-
-    <main class="main-content">
-      <section class="hero">
+      <div class="site-brand">
         <canvas
           id="globe-canvas"
           class="globe-canvas"
-          width="152"
-          height="152"
+          width="224"
+          height="224"
           role="img"
           tabindex="0"
           aria-label="Interactive 3D particle globe — click to pulse"
           title="Click to pulse"
         ></canvas>
-        <div class="hero-copy">
-          <h1>Computer engineering student at MSU, building graphics and systems.</h1>
-          <p>Web apps, game tooling, networking experiments, and notes on how they work.</p>
+        <div class="brand-copy">
+          <a href="./" class="brand">Bhavya Asoriya</a>
+          <p class="brand-sub">Computer Engineer &amp; CGI artist</p>
         </div>
-      </section>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="blogs/">Blogs</a>
+      </nav>
+    </header>
 
-      <section id="work" class="section-block" aria-labelledby="work-heading">
-        <h2 id="work-heading" class="section-heading">Selected work</h2>
-
-        <div class="works-grid">
-          <div class="works-list group/works rise" style="--i: 1;">
-            <a
-              href="https://bh4vyyyya.github.io/TierPix/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="work-row"
-              data-work="tierpix"
-              data-caption="A random image tier rating platform"
-              data-mode="window"
-            >
-              <span class="thumb-mat" aria-hidden="true">
-                <svg class="thumb-svg thumb-svg--window" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="8" width="424" height="314" rx="6" fill="#141413" stroke="#2a2a28" stroke-width="1"/>
-                  <rect x="8" y="8" width="424" height="24" rx="6" fill="#181817"/>
-                  <circle cx="24" cy="20" r="3.5" fill="#ff5f56" opacity="0.8"/>
-                  <circle cx="36" cy="20" r="3.5" fill="#ffbd2e" opacity="0.8"/>
-                  <circle cx="48" cy="20" r="3.5" fill="#27c93f" opacity="0.8"/>
-                  <rect x="24" y="48" width="46" height="44" rx="2" fill="#ff5722" opacity="0.85"/>
-                  <rect x="78" y="48" width="338" height="44" rx="2" fill="#1a1a19" stroke="#262624"/>
-                  <rect x="88" y="56" width="52" height="28" rx="2" fill="#2e2e2c"/>
-                  <rect x="148" y="56" width="52" height="28" rx="2" fill="#3a3a37"/>
-                  <rect x="208" y="56" width="52" height="28" rx="2" fill="#282826"/>
-                  <rect x="24" y="102" width="46" height="44" rx="2" fill="#d97745" opacity="0.75"/>
-                  <rect x="78" y="102" width="338" height="44" rx="2" fill="#1a1a19" stroke="#262624"/>
-                  <rect x="88" y="110" width="52" height="28" rx="2" fill="#343431"/>
-                  <rect x="148" y="110" width="52" height="28" rx="2" fill="#2a2a28"/>
-                  <rect x="24" y="156" width="46" height="44" rx="2" fill="#9b9b96" opacity="0.55"/>
-                  <rect x="78" y="156" width="338" height="44" rx="2" fill="#1a1a19" stroke="#262624"/>
-                  <rect x="88" y="164" width="52" height="28" rx="2" fill="#2d2d2b"/>
-                  <rect x="24" y="210" width="46" height="44" rx="2" fill="#62625e" opacity="0.55"/>
-                  <rect x="78" y="210" width="338" height="44" rx="2" fill="#1a1a19" stroke="#262624"/>
-                  <rect x="24" y="268" width="120" height="36" rx="3" fill="#1e1e1d" stroke="#2a2a28"/>
-                  <rect x="154" y="268" width="120" height="36" rx="3" fill="#1e1e1d" stroke="#2a2a28"/>
-                  <rect x="284" y="268" width="132" height="36" rx="3" fill="#1e1e1d" stroke="#2a2a28"/>
-                </svg>
-              </span>
-              <span class="work-meta">
-                <span class="work-title">TierPix</span>
-                <span class="work-desc-mobile">A random image tier rating platform</span>
-              </span>
-              <span class="work-year">2026</span>
-            </a>
-
-            <a
-              href="https://bh4vyyyya.github.io/NeuralChess/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="work-row"
-              data-work="neuralchess"
-              data-caption="Chess gameplay, engine predictions, and learning"
-              data-mode="window"
-            >
-              <span class="thumb-mat" aria-hidden="true">
-                <svg class="thumb-svg thumb-svg--window" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="8" width="424" height="314" rx="6" fill="#141413" stroke="#2a2a28" stroke-width="1"/>
-                  <rect x="8" y="8" width="424" height="24" rx="6" fill="#181817"/>
-                  <circle cx="24" cy="20" r="3.5" fill="#ff5f56" opacity="0.8"/>
-                  <circle cx="36" cy="20" r="3.5" fill="#ffbd2e" opacity="0.8"/>
-                  <circle cx="48" cy="20" r="3.5" fill="#27c93f" opacity="0.8"/>
-                  <rect x="28" y="48" width="12" height="240" rx="2" fill="#232321"/>
-                  <rect x="28" y="48" width="12" height="148" rx="2" fill="#e9e9e6" opacity="0.88"/>
-                  <g transform="translate(54,48)">
-                    <rect width="240" height="240" rx="2" fill="#1c1c1b" stroke="#2a2a28"/>
-                    <rect x="0" y="0" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="60" y="0" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="120" y="0" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="180" y="0" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="30" y="30" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="90" y="30" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="150" y="30" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="210" y="30" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="0" y="60" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="60" y="60" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="120" y="60" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="180" y="60" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="30" y="90" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="90" y="90" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="150" y="90" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="210" y="90" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="0" y="120" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="60" y="120" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="120" y="120" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="180" y="120" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="30" y="150" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="90" y="150" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="150" y="150" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="210" y="150" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="0" y="180" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="60" y="180" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="120" y="180" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="180" y="180" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="30" y="210" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="90" y="210" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="150" y="210" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="210" y="210" width="30" height="30" fill="#2a2a28"/>
-                    <rect x="120" y="120" width="30" height="30" fill="#ff5722" opacity="0.22"/>
-                    <line x1="135" y1="195" x2="135" y2="142" stroke="#ff5722" stroke-width="3" stroke-linecap="round"/>
-                    <polygon points="135,132 129,144 141,144" fill="#ff5722"/>
-                    <circle cx="135" cy="135" r="8" fill="#e9e9e6"/>
-                    <circle cx="105" cy="75" r="8" fill="#62625e" stroke="#9b9b96"/>
-                    <circle cx="165" cy="165" r="8" fill="#e9e9e6"/>
-                  </g>
-                  <rect x="312" y="48" width="102" height="240" rx="3" fill="#181817" stroke="#262624"/>
-                  <rect x="324" y="64" width="54" height="8" rx="2" fill="#e9e9e6" opacity="0.8"/>
-                  <rect x="324" y="84" width="76" height="6" rx="2" fill="#62625e"/>
-                  <rect x="324" y="102" width="68" height="6" rx="2" fill="#62625e"/>
-                  <rect x="324" y="120" width="72" height="6" rx="2" fill="#9b9b96"/>
-                  <path d="M324 220 C340 198, 355 206, 372 184 C384 170, 392 174, 402 162" stroke="#ff5722" stroke-width="2" fill="none"/>
-                </svg>
-              </span>
-              <span class="work-meta">
-                <span class="work-title">NeuralChess</span>
-                <span class="work-desc-mobile">Chess gameplay, engine predictions, and learning</span>
-              </span>
-              <span class="work-year">2025</span>
-            </a>
-
-            <a
-              href="https://github.com/bh4vyyyya/PocketRig"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="work-row"
-              data-work="pocketrig"
-              data-caption="Turn a phone into a game controller for PC"
-              data-mode="full"
-            >
-              <span class="thumb-mat" aria-hidden="true">
-                <svg class="thumb-svg thumb-svg--full" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="440" height="330" fill="#171716"/>
-                  <defs>
-                    <pattern id="pr-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-                      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#222220" stroke-width="1"/>
-                    </pattern>
-                  </defs>
-                  <rect width="440" height="330" fill="url(#pr-grid)"/>
-                  <rect x="76" y="88" width="288" height="154" rx="18" fill="#1e1e1d" stroke="#3a3a37" stroke-width="1.5"/>
-                  <rect x="92" y="102" width="256" height="126" rx="8" fill="#131312" stroke="#2a2a28"/>
-                  <circle cx="144" cy="165" r="28" stroke="#62625e" stroke-width="1.5"/>
-                  <rect x="139" y="145" width="10" height="40" rx="2" fill="#9b9b96"/>
-                  <rect x="124" y="160" width="40" height="10" rx="2" fill="#9b9b96"/>
-                  <circle cx="296" cy="147" r="9" fill="#ff5722" opacity="0.9"/>
-                  <circle cx="316" cy="165" r="9" fill="#e9e9e6" opacity="0.8"/>
-                  <circle cx="296" cy="183" r="9" fill="#9b9b96" opacity="0.7"/>
-                  <circle cx="276" cy="165" r="9" fill="#9b9b96" opacity="0.7"/>
-                  <path d="M196 165 H244" stroke="#62625e" stroke-dasharray="4 4"/>
-                  <rect x="206" y="159" width="28" height="12" rx="2" fill="#1e1e1d" stroke="#3a3a37"/>
-                  <path d="M204 54 C214 44, 226 44, 236 54" stroke="#9b9b96" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M192 42 C210 26, 230 26, 248 42" stroke="#62625e" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <span class="work-meta">
-                <span class="work-title">PocketRig</span>
-                <span class="work-desc-mobile">Turn a phone into a game controller for PC</span>
-              </span>
-              <span class="work-year">2025</span>
-            </a>
-
-            <a
-              href="https://github.com/bh4vyyyya"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="work-row"
-              data-work="portfolio"
-              data-caption="Minimal dark portfolio with Bayer-dithered canvas"
-              data-mode="window"
-            >
-              <span class="thumb-mat" aria-hidden="true">
-                <svg class="thumb-svg thumb-svg--window" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="8" width="424" height="314" rx="6" fill="#141517" stroke="#282a2e" stroke-width="1"/>
-                  <rect x="34" y="34" width="76" height="7" rx="2" fill="#e9e9e6"/>
-                  <rect x="326" y="34" width="24" height="6" rx="2" fill="#62625e"/>
-                  <rect x="358" y="34" width="24" height="6" rx="2" fill="#62625e"/>
-                  <rect x="390" y="34" width="24" height="6" rx="2" fill="#62625e"/>
-                  <rect x="34" y="82" width="28" height="34" rx="2" fill="#282a2e"/>
-                  <circle cx="48" cy="99" r="9" fill="#e9e9e6" opacity="0.85"/>
-                  <rect x="74" y="88" width="188" height="7" rx="2" fill="#e9e9e6"/>
-                  <rect x="74" y="103" width="224" height="6" rx="2" fill="#62625e"/>
-                  <rect x="34" y="152" width="66" height="7" rx="2" fill="#e9e9e6"/>
-                  <rect x="34" y="176" width="110" height="6" rx="2" fill="#9b9b96"/>
-                  <rect x="196" y="176" width="22" height="6" rx="2" fill="#62625e"/>
-                  <rect x="34" y="196" width="96" height="6" rx="2" fill="#62625e"/>
-                  <rect x="196" y="196" width="22" height="6" rx="2" fill="#62625e"/>
-                  <rect x="34" y="216" width="84" height="6" rx="2" fill="#62625e"/>
-                  <rect x="196" y="216" width="22" height="6" rx="2" fill="#62625e"/>
-                  <rect x="246" y="174" width="166" height="120" rx="2" fill="#1d1f22"/>
-                </svg>
-              </span>
-              <span class="work-meta">
-                <span class="work-title">bhavyyyya</span>
-                <span class="work-desc-mobile">Minimal dark portfolio with Bayer-dithered canvas</span>
-              </span>
-              <span class="work-year">2026</span>
-            </a>
-
-            <a
-              href="https://github.com/bh4vyyyya?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="archive-link"
-            >Everything else, on GitHub →</a>
-          </div>
-
-          <div class="works-preview-col rise" style="--i: 2;" aria-live="polite">
-            <div class="preview-frame">
-              <div id="preview-stage" class="preview-stage is-window"></div>
-            </div>
-            <p id="preview-caption" class="preview-caption">A random image tier rating platform</p>
-          </div>
-        </div>
-      </section>
-
+    <main class="main-content">
       <section id="about" class="section-block section-narrow" aria-labelledby="about-heading">
         <h2 id="about-heading" class="section-heading">About</h2>
 
         <p class="about-bio">
-          Hi, introducing y'all to Bhavya — a computer engineering student at
-          <a href="https://en.wikipedia.org/wiki/Maharaja_Sayajirao_University_of_Baroda" target="_blank" rel="noopener noreferrer">MSU</a>
-          who can't code without Chai (!= ChaiTea), and enjoys experimenting with graphics, networking, and breaking working code just to debug it again.
+          Hii I'm Bhavya, Computer engineer, 3D artist, creative technologist, and fascinated by the intersection of computation, imagination, and digital reality. I explore code as a creative medium, transforming abstract ideas into visual systems, procedural environments, interactive experiences, and unconventional engineering experiments. My interests move between generative art, computational graphics, artificial intelligence, simulation, and software engineering, driven by an obsession with understanding how things work beneath the surface and discovering what else they could become.
         </p>
 
-        <div class="dim-list">
-          <a href="https://bh4vyyyya.github.io/TierPix/" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--series">
-            <span class="dim-title">Web &amp; UI</span>
-            <span class="dim-sub">Interactive browser tools and clean interfaces</span>
-            <span class="dim-num">01</span>
-          </a>
-          <a href="https://bh4vyyyya.github.io/NeuralChess/" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--series">
-            <span class="dim-title">Graphics &amp; AI</span>
-            <span class="dim-sub">Game states, move evaluation, and visual rendering</span>
-            <span class="dim-num">02</span>
-          </a>
-          <a href="https://github.com/bh4vyyyya/PocketRig" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--series">
-            <span class="dim-title">Networking</span>
-            <span class="dim-sub">Low-latency phone-to-PC input transport</span>
-            <span class="dim-num">03</span>
-          </a>
-          <a href="https://en.wikipedia.org/wiki/Maharaja_Sayajirao_University_of_Baroda" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--series">
-            <span class="dim-title">Computer Engineering</span>
-            <span class="dim-sub">Maharaja Sayajirao University of Baroda</span>
-            <span class="dim-num">MSU</span>
-          </a>
+        <p class="about-status">
+          <span class="status-tag">#OPENTOWORK</span> — Open to internships, freelance projects, and creative engineering collaborations.
+        </p>
+      </section>
 
-          <p id="contact" class="sub-label">Contact</p>
+      <section id="experience" class="section-block section-narrow" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section-heading">Experience</h2>
 
-          <a href="https://github.com/bh4vyyyya" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--recent">
-            <span class="dim-date">GitHub</span>
-            <span class="dim-title">github.com/bh4vyyyya</span>
-          </a>
-          <a href="mailto:bhavyyyya30@gmail.com" class="dim-row dim-row--recent">
-            <span class="dim-date">Email</span>
-            <span class="dim-title">bhavyyyya30@gmail.com</span>
-          </a>
-          <a href="https://en.wikipedia.org/wiki/Maharaja_Sayajirao_University_of_Baroda" target="_blank" rel="noopener noreferrer" class="dim-row dim-row--recent">
-            <span class="dim-date">Based in</span>
-            <span class="dim-title">MSU Baroda</span>
-          </a>
+        <div class="exp-list">
+          <div class="exp-row">
+            <span class="exp-year">2024-27</span>
+            <div class="exp-detail">
+              <div class="exp-text">
+                <span class="exp-org">Maharaja Sayajirao University of Baroda</span>
+                <span class="exp-role">Diploma in Computer Engineering</span>
+              </div>
+              <img src="assets/msu.png" alt="" class="exp-logo" width="38" height="38">
+            </div>
+          </div>
         </div>
+      </section>
 
-        <a
-          href="https://github.com/bh4vyyyya"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="archive-link"
-        >All projects on GitHub →</a>
+      <section id="work" class="section-block" aria-labelledby="work-heading">
+        <div class="work-showcase" data-expanded="false">
+          <h2 id="work-heading" class="work-display" aria-label="Selected work">
+            <span class="work-display-line">
+              <span class="work-display-word" data-word="selected">Selected</span>
+            </span>
+            <span class="work-display-line">
+              <span class="work-display-word" data-word="work">Work</span>
+            </span>
+          </h2>
+
+          <div class="work-window" data-expanded="false">
+          <button
+            type="button"
+            id="work-window-open"
+            class="work-window-hit"
+            aria-expanded="false"
+            aria-controls="work-window-grid"
+            aria-label="Expand selected work"
+          ></button>
+
+          <button
+            type="button"
+            id="work-window-close"
+            class="work-window-close"
+            aria-label="Close selected work"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div id="work-window-grid" class="works-grid" inert>
+                  <div class="works-list group/works">
+                    <a
+                      href="https://bh4vyyyya.github.io/TierPix/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-row"
+                      data-work="tierpix"
+                      data-caption="A random image tier rating platform"
+                      data-mode="window"
+                    >
+                      <span class="thumb-mat" aria-hidden="true">
+                        <img src="assets/tierpix.png" alt="" class="thumb-media thumb-media--window">
+                      </span>
+                      <span class="work-meta">
+                        <span class="work-title">TierPix</span>
+                        <span class="work-desc-mobile">A random image tier rating platform</span>
+                      </span>
+                      <span class="work-year">2026</span>
+                    </a>
+
+                    <a
+                      href="https://bh4vyyyya.github.io/NeuralChess/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-row"
+                      data-work="neuralchess"
+                      data-caption="Chess gameplay, engine predictions, and learning"
+                      data-mode="window"
+                    >
+                      <span class="thumb-mat" aria-hidden="true">
+                        <svg class="thumb-svg thumb-svg--window" viewBox="0 0 440 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="8" y="8" width="424" height="314" rx="6" fill="#141413" stroke="#2a2a28" stroke-width="1"/>
+                          <rect x="8" y="8" width="424" height="24" rx="6" fill="#181817"/>
+                          <circle cx="24" cy="20" r="3.5" fill="#ff5f56" opacity="0.8"/>
+                          <circle cx="36" cy="20" r="3.5" fill="#ffbd2e" opacity="0.8"/>
+                          <circle cx="48" cy="20" r="3.5" fill="#27c93f" opacity="0.8"/>
+                          <rect x="28" y="48" width="12" height="240" rx="2" fill="#232321"/>
+                          <rect x="28" y="48" width="12" height="148" rx="2" fill="#e9e9e6" opacity="0.88"/>
+                          <g transform="translate(54,48)">
+                            <rect width="240" height="240" rx="2" fill="#1c1c1b" stroke="#2a2a28"/>
+                            <rect x="0" y="0" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="60" y="0" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="120" y="0" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="180" y="0" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="30" y="30" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="90" y="30" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="150" y="30" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="210" y="30" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="0" y="60" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="60" y="60" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="120" y="60" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="180" y="60" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="30" y="90" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="90" y="90" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="150" y="90" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="210" y="90" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="0" y="120" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="60" y="120" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="120" y="120" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="180" y="120" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="30" y="150" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="90" y="150" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="150" y="150" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="210" y="150" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="0" y="180" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="60" y="180" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="120" y="180" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="180" y="180" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="30" y="210" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="90" y="210" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="150" y="210" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="210" y="210" width="30" height="30" fill="#2a2a28"/>
+                            <rect x="120" y="120" width="30" height="30" fill="#ff5722" opacity="0.22"/>
+                            <line x1="135" y1="195" x2="135" y2="142" stroke="#ff5722" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="135,132 129,144 141,144" fill="#ff5722"/>
+                            <circle cx="135" cy="135" r="8" fill="#e9e9e6"/>
+                            <circle cx="105" cy="75" r="8" fill="#62625e" stroke="#9b9b96"/>
+                            <circle cx="165" cy="165" r="8" fill="#e9e9e6"/>
+                          </g>
+                          <rect x="312" y="48" width="102" height="240" rx="3" fill="#181817" stroke="#262624"/>
+                          <rect x="324" y="64" width="54" height="8" rx="2" fill="#e9e9e6" opacity="0.8"/>
+                          <rect x="324" y="84" width="76" height="6" rx="2" fill="#62625e"/>
+                          <rect x="324" y="102" width="68" height="6" rx="2" fill="#62625e"/>
+                          <rect x="324" y="120" width="72" height="6" rx="2" fill="#9b9b96"/>
+                          <path d="M324 220 C340 198, 355 206, 372 184 C384 170, 392 174, 402 162" stroke="#ff5722" stroke-width="2" fill="none"/>
+                        </svg>
+                      </span>
+                      <span class="work-meta">
+                        <span class="work-title">NeuralChess</span>
+                        <span class="work-desc-mobile">Chess gameplay, engine predictions, and learning</span>
+                      </span>
+                      <span class="work-year">2025</span>
+                    </a>
+
+                    <a
+                      href="https://github.com/bh4vyyyya/PocketRig"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-row"
+                      data-work="pocketrig"
+                      data-caption="Turn a phone into a game controller for PC"
+                      data-mode="full"
+                    >
+                      <span class="thumb-mat" aria-hidden="true">
+                        <img src="assets/pocketrig.png" alt="" class="thumb-media thumb-media--full">
+                      </span>
+                      <span class="work-meta">
+                        <span class="work-title">PocketRig</span>
+                        <span class="work-desc-mobile">Turn a phone into a game controller for PC</span>
+                      </span>
+                      <span class="work-year">2025</span>
+                    </a>
+
+                    <a
+                      href="https://github.com/bh4vyyyya?tab=repositories"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="archive-link"
+                    >Everything else, on GitHub →</a>
+                  </div>
+
+                  <div class="works-preview-col" aria-live="polite">
+                    <div class="preview-frame">
+                      <div id="preview-stage" class="preview-stage is-window"></div>
+                    </div>
+                    <p id="preview-caption" class="preview-caption">A random image tier rating platform</p>
+                  </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-block section-narrow" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" class="section-heading">Contact</h2>
+
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <a href="mailto:bhavyyyya30@gmail.com" class="contact-link">bhavyyyya30@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/bhavya-asoriya-0a146a364/" target="_blank" rel="noopener noreferrer" class="contact-link">bhavya-asoriya</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/bh4vyyyya" target="_blank" rel="noopener noreferrer" class="contact-link">bh4vyyyya</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Résumé</span>
+            <a href="about:blank" target="_blank" rel="noopener noreferrer" class="contact-link">PDF</a>
+          </div>
+        </div>
       </section>
     </main>
 
