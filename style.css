@@ -1,10 +1,10 @@
 :root {
-  --color-background: #131312;
+  --color-background: #1a1717;
   --color-foreground: #e9e9e6;
   --color-muted: #9b9b96;
   --color-faint: #62625e;
-  --color-mat: #1e1e1d;
-  --color-border: #2a2a28;
+  --color-mat: #232020;
+  --color-border: #2e2a2a;
   --color-accent: #ff5722;
   --color-accent-light: #ff7a50;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -94,7 +94,8 @@ a {
   color: var(--color-muted);
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: var(--color-foreground);
 }
 
