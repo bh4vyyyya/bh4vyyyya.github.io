@@ -1,188 +1,213 @@
 /* ==========================================================================
-   bhavyyyya — Terminal Prompt Cursor (>_)
-   Pure white, crisp monospace, zero gradients.
+   bhavyyyya — Interactive Bayer-Dithered Pixel Egg & Work Preview Spotlight
    ========================================================================== */
 
-(function initTerminalPromptCursor() {
-  // Respect touch devices and accessibility reduced-motion
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+(function initPixelEgg() {
+  const canvas = document.getElementById('egg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-  const cursor = document.createElement('div');
-  cursor.className = 'terminal-cursor';
-  cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span class="cursor-content"><span class="cursor-arrow">&gt;</span><span class="cursor-char">_</span></span>';
+  const W = 30;
+  const H = 36;
+  const SCALE = 2; // 60x72px
+  const FG = '#e9e9e6';
 
-  document.body.appendChild(cursor);
-  document.body.classList.add('custom-cursor-enabled');
+  // 4x4 Bayer ordered dithering matrix (normalized 0..15)
+  const BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5]
+  ];
 
-  let isVisible = false;
+  let hatched = false;
 
-  window.addEventListener('mousemove', (e) => {
-    if (!isVisible) {
-      isVisible = true;
-      cursor.style.opacity = '1';
-    }
+  function isInsideEgg(x, y) {
+    // Center egg horizontally at 14.5, vertically around 18.5
+    const cy = 19;
+    const ny = (y - cy) / 12.5;
+    if (ny < -1 || ny > 1) return false;
 
-    // 0-delay exact tracking with tip of '>' at the pointer coordinates
-    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    // Tapered ovoid profile: narrower near top, fuller near bottom
+    const taper = 1 - 0.24 * ny;
+    const nx = (x - 14.5) / (9.6 * taper);
+    return nx * nx + ny * ny <= 1;
+  }
 
-    // Detect interactive elements
-    if (e.target && e.target.closest('#tv-stage')) {
-      return; // Handled by 3D raycaster in tv-arcade.js
-    }
+  function renderEgg() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = FG;
 
-    const interactive = e.target && e.target.closest('a, button, .github-btn, .project, .projects, [role="button"]');
-    if (interactive) {
-      cursor.classList.add('is-hover');
+    if (!hatched) {
+      // Solid Bayer-dithered shaded egg (light from top-right)
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          if (!isInsideEgg(x, y)) continue;
+
+          // Surface normal approximation for shading
+          const nx = (x - 14.5) / 9.2;
+          const ny = (y - 19) / 12.5;
+          const nz = Math.sqrt(Math.max(0, 1 - nx * nx * 0.85 - ny * ny * 0.85));
+
+          // Directional light from upper-right + subtle rim
+          const lx = 0.55;
+          const ly = -0.58;
+          const lz = 0.6;
+          let lum = Math.max(0, nx * lx + ny * ly + nz * lz);
+
+          // Rim outline boost on right/bottom edge for crisp silhouette
+          const edge = Math.sqrt(nx * nx + ny * ny);
+          if (edge > 0.87 && nx > -0.2) lum = Math.max(lum, 0.72);
+          if (edge > 0.9 && ny > 0.3) lum = Math.max(lum, 0.55);
+
+          // Keep a clean dark crescent on left-core, bright stipple on lit side
+          const threshold = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+          if (lum > threshold) {
+            ctx.fillRect(x * SCALE, y * SCALE, SCALE, SCALE);
+          }
+        }
+      }
     } else {
-      cursor.classList.remove('is-hover');
+      // Hatched / cracked contour egg with tiny crown sprout
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const inside = isInsideEgg(x, y);
+          if (!inside) continue;
+
+          const edge =
+            !isInsideEgg(x - 1, y) ||
+            !isInsideEgg(x + 1, y) ||
+            !isInsideEgg(x, y - 1) ||
+            !isInsideEgg(x, y + 1);
+
+          // Jagged crack line around y = 16..18
+          const crackY = 16 + ((x % 4 === 0 || x % 4 === 1) ? 1 : 0);
+          const isCrack = Math.abs(y - crackY) < 0.6 && x >= 7 && x <= 22;
+
+          if (edge || isCrack) {
+            ctx.fillRect(x * SCALE, y * SCALE, SCALE, SCALE);
+            continue;
+          }
+
+          // Light Bayer stippling on lower shell
+          if (y > crackY + 1) {
+            const nx = (x - 14.5) / 9.2;
+            const ny = (y - 19) / 12.5;
+            const lum = Math.max(0.08, 0.25 + nx * 0.3 + ny * 0.2);
+            const threshold = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+            if (lum > threshold) {
+              ctx.fillRect(x * SCALE, y * SCALE, SCALE, SCALE);
+            }
+          }
+        }
+      }
+
+      // Tiny sprout on top of the hatched egg
+      const sprout = [
+        [14, 5], [15, 5],
+        [13, 4], [16, 4],
+        [14, 6], [15, 6]
+      ];
+      for (const [sx, sy] of sprout) {
+        ctx.fillRect(sx * SCALE, sy * SCALE, SCALE, SCALE);
+      }
     }
-  }, { passive: true });
 
-  window.addEventListener('mousedown', () => {
-    cursor.classList.add('is-active');
+    // Subtle pixel shadow baseline at bottom of egg
+    for (let x = 4; x <= 25; x++) {
+      if (x % 2 === 0 || (x >= 9 && x <= 20)) {
+        ctx.fillRect(x * SCALE, 32 * SCALE, SCALE, SCALE);
+      }
+    }
+  }
+
+  function toggleEgg() {
+    hatched = !hatched;
+    canvas.setAttribute(
+      'aria-label',
+      hatched ? 'bhavyyyya pixel egg hatched — click to reset' : 'bhavyyyya pixel egg — click to hatch'
+    );
+    renderEgg();
+  }
+
+  canvas.addEventListener('click', toggleEgg);
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleEgg();
+    }
   });
 
-  window.addEventListener('mouseup', () => {
-    cursor.classList.remove('is-active');
-  });
-
-  document.addEventListener('mouseleave', () => {
-    isVisible = false;
-    cursor.style.opacity = '0';
-  });
-
-  document.addEventListener('mouseenter', () => {
-    isVisible = true;
-    cursor.style.opacity = '1';
-  });
+  renderEgg();
 })();
 
-/* ==========================================================================
-   Terminal Typewriter Effect (Initial Boot Sequence)
-   Types out hero & intro text across ~2.5 seconds on page load
-   ========================================================================== */
-(function initTerminalTypewriter() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+(function initWorkPreviewSpotlight() {
+  const rows = Array.from(document.querySelectorAll('.work-row'));
+  const stage = document.getElementById('preview-stage');
+  const captionEl = document.getElementById('preview-caption');
+  if (!rows.length || !stage || !captionEl) return;
 
-  const h1 = document.querySelector('#bhavya h1');
-  const subtitle = document.querySelector('#bhavya .subtitle');
-  const aboutP = document.querySelector('#about p');
+  let activeKey = null;
+  let swapTimer = null;
 
-  if (!h1 || !subtitle) return;
+  function showPreview(row, immediate) {
+    const key = row.dataset.work || '';
+    const caption = row.dataset.caption || '';
+    const mode = row.dataset.mode === 'full' ? 'full' : 'window';
+    const thumbSvg = row.querySelector('.thumb-svg');
+    if (!thumbSvg || key === activeKey) return;
 
-  // Extract original contents
-  const h1Text = h1.textContent.trim();
-  const subText = subtitle.textContent.trim();
-  const aboutHTML = aboutP ? aboutP.innerHTML.trim() : '';
+    activeKey = key;
+    captionEl.textContent = caption;
 
-  // Preserve heights to completely prevent layout shift (CLS)
-  const h1Height = h1.offsetHeight;
-  if (h1Height) h1.style.minHeight = `${h1Height}px`;
+    const applyContent = () => {
+      stage.className = `preview-stage is-${mode}`;
+      const cloned = thumbSvg.cloneNode(true);
+      cloned.classList.remove('thumb-svg', 'thumb-svg--window', 'thumb-svg--full');
+      // Avoid duplicate SVG <defs> IDs between hidden mobile thumbnails and the desktop stage
+      const idMap = new Map();
+      cloned.querySelectorAll('[id]').forEach((el) => {
+        const oldId = el.getAttribute('id');
+        const newId = `${oldId}-stage`;
+        idMap.set(oldId, newId);
+        el.setAttribute('id', newId);
+      });
+      if (idMap.size > 0) {
+        cloned.querySelectorAll('[fill],[stroke]').forEach((el) => {
+          for (const attr of ['fill', 'stroke']) {
+            const val = el.getAttribute(attr);
+            if (!val) continue;
+            for (const [oldId, newId] of idMap.entries()) {
+              if (val === `url(#${oldId})`) {
+                el.setAttribute(attr, `url(#${newId})`);
+              }
+            }
+          }
+        });
+      }
+      stage.replaceChildren(cloned);
 
-  const subHeight = subtitle.offsetHeight;
-  if (subHeight) subtitle.style.minHeight = `${subHeight}px`;
+      requestAnimationFrame(() => {
+        stage.classList.remove('is-entering');
+      });
+    };
 
-  let aboutHeight = 0;
-  if (aboutP) {
-    aboutHeight = aboutP.offsetHeight;
-    if (aboutHeight) aboutP.style.minHeight = `${aboutHeight}px`;
-  }
-
-  // Tokenize about HTML to safely preserve tags (like <br>) during stream
-  const aboutTokens = [];
-  if (aboutHTML) {
-    const regex = /<[^>]+>|[^<]/g;
-    let match;
-    while ((match = regex.exec(aboutHTML)) !== null) {
-      aboutTokens.push(match[0]);
-    }
-  }
-
-  // Prepare initial empty states with typing indicator classes
-  h1.textContent = '';
-  h1.classList.add('is-typing');
-
-  subtitle.textContent = '';
-  subtitle.classList.add('is-typing');
-
-  if (aboutP) {
-    aboutP.innerHTML = '';
-    aboutP.classList.add('is-typing');
-  }
-
-  let isCompleted = false;
-
-  function completeInstantly() {
-    if (isCompleted) return;
-    isCompleted = true;
-    h1.textContent = h1Text;
-    subtitle.textContent = subText;
-    if (aboutP) aboutP.innerHTML = aboutHTML;
-    cleanup();
-  }
-
-  function cleanup() {
-    h1.classList.remove('is-typing');
-    subtitle.classList.remove('is-typing');
-    if (aboutP) aboutP.classList.remove('is-typing');
-    h1.style.minHeight = '';
-    subtitle.style.minHeight = '';
-    if (aboutP) aboutP.style.minHeight = '';
-    window.removeEventListener('keydown', completeInstantly);
-    window.removeEventListener('click', completeInstantly);
-  }
-
-  // Allow immediate skip on user interaction (click / keydown)
-  window.addEventListener('keydown', completeInstantly, { once: true });
-  window.addEventListener('click', completeInstantly, { once: true });
-
-  const startTime = performance.now();
-  const totalDuration = 2600; // ~2.6s total
-
-  // Cascading timeline phases (in milliseconds)
-  const h1Start = 60;
-  const h1End = 700;
-  const subStart = 720;
-  const subEnd = 1600;
-  const aboutStart = 1620;
-  const aboutEnd = 2600;
-
-  function step(now) {
-    if (isCompleted) return;
-    const elapsed = now - startTime;
-
-    // 1. Type H1 (Bhavya Asoriya)
-    if (elapsed >= h1Start) {
-      const progress = Math.min(1, (elapsed - h1Start) / (h1End - h1Start));
-      const charCount = Math.floor(progress * h1Text.length);
-      h1.textContent = h1Text.slice(0, charCount);
-      if (progress >= 1) h1.classList.remove('is-typing');
+    if (immediate) {
+      applyContent();
+      return;
     }
 
-    // 2. Type Subtitle (Computer Engineering Student • Builder • Developer)
-    if (elapsed >= subStart) {
-      const progress = Math.min(1, (elapsed - subStart) / (subEnd - subStart));
-      const charCount = Math.floor(progress * subText.length);
-      subtitle.textContent = subText.slice(0, charCount);
-      if (progress >= 1) subtitle.classList.remove('is-typing');
-    }
-
-    // 3. Type About Paragraph
-    if (aboutP && elapsed >= aboutStart) {
-      const progress = Math.min(1, (elapsed - aboutStart) / (aboutEnd - aboutStart));
-      const tokenCount = Math.floor(progress * aboutTokens.length);
-      aboutP.innerHTML = aboutTokens.slice(0, tokenCount).join('');
-      if (progress >= 1) aboutP.classList.remove('is-typing');
-    }
-
-    if (elapsed < totalDuration) {
-      requestAnimationFrame(step);
-    } else {
-      completeInstantly();
-    }
+    clearTimeout(swapTimer);
+    stage.classList.add('is-entering');
+    swapTimer = setTimeout(applyContent, 90);
   }
 
-  requestAnimationFrame(step);
+  // Seed initial preview with the first project
+  showPreview(rows[0], true);
+
+  for (const row of rows) {
+    row.addEventListener('mouseenter', () => showPreview(row, false));
+    row.addEventListener('focus', () => showPreview(row, false));
+  }
 })();
