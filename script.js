@@ -448,7 +448,9 @@
     velZ += (Math.random() - 0.5) * 0.008 + 0.006;
   }
 
-  const navLinks = document.querySelectorAll('a[href="blogs/"], a.brand[href="../"]');
+  const navLinks = document.querySelectorAll(
+    'a[href="blogs/"], a[href="14-Des/index.html"], a[href="../"], a[href="../../"]'
+  );
   for (const link of navLinks) {
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
