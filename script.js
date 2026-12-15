@@ -446,7 +446,7 @@
   }
 
   const navLinks = document.querySelectorAll(
-    'a[href="blogs/"], a[href="14-Des/"], a[href="../"], a[href="../../"]'
+    'a[href="blogs/"], a[href="14-Des/"], a[href="15-Des/"], a[href="../"], a[href="../../"]'
   );
   for (const link of navLinks) {
     link.addEventListener('click', (e) => {

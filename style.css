@@ -754,6 +754,40 @@ html.nav-leaving .site-footer {
   margin-top: 18px;
 }
 
+.blog-body p + .blog-status,
+.blog-body .blog-status + p {
+  margin-top: 14px;
+}
+
+.blog-status {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.blog-status li + li {
+  margin-top: 4px;
+}
+
+.blog-serif-link {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.18em;
+  letter-spacing: 0.01em;
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-faint);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.blog-serif-link:hover,
+.blog-serif-link:focus-visible {
+  text-decoration-color: var(--color-foreground);
+}
+
 .blog-body strong {
   color: var(--color-foreground);
   font-weight: 500;
