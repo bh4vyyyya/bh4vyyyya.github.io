@@ -233,7 +233,6 @@ html.nav-leaving .site-footer {
   margin: -22px;
   flex-shrink: 0;
   display: block;
-  cursor: pointer;
   user-select: none;
 }
 

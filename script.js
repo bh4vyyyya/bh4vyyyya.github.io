@@ -278,24 +278,21 @@
     velZ = Math.max(-maxV, Math.min(maxV, velZ));
   }, { passive: true });
 
-  canvas.addEventListener('click', () => {
+  let lastHoverPulseAt = 0;
+
+  function pulseOnHover() {
+    const now = performance.now();
+    if (now - lastHoverPulseAt < 250) return;
+    lastHoverPulseAt = now;
     triggerPulse();
     if (reducedMotion) {
       projectAndDraw();
-      drawFavicon(performance.now(), true);
+      drawFavicon(now, true);
     }
-  });
+  }
 
-  canvas.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerPulse();
-      if (reducedMotion) {
-        projectAndDraw();
-        drawFavicon(performance.now(), true);
-      }
-    }
-  });
+  canvas.addEventListener('pointerenter', pulseOnHover);
+  canvas.addEventListener('focus', pulseOnHover);
 
   if (reducedMotion) {
     document.documentElement.classList.remove('intro-pending');
