@@ -869,7 +869,9 @@
   function showPreview(row, immediate) {
     const key = row.dataset.work || '';
     const caption = row.dataset.caption || '';
-    const mode = row.dataset.mode === 'full' ? 'full' : 'window';
+    const mode = row.dataset.mode === 'full'
+      ? 'full'
+      : (row.dataset.mode === 'paper' ? 'paper' : 'window');
     const thumbMedia = row.querySelector('.thumb-media, .thumb-svg');
     if (!thumbMedia || key === activeKey) return;
 
@@ -885,7 +887,8 @@
         'thumb-svg--full',
         'thumb-media',
         'thumb-media--window',
-        'thumb-media--full'
+        'thumb-media--full',
+        'thumb-media--paper'
       );
       // Avoid duplicate SVG <defs> IDs between hidden mobile thumbnails and the desktop stage
       const idMap = new Map();

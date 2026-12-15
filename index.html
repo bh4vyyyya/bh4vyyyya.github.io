@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@1&family=Italianno&family=Pixelify+Sans:wght@500&family=Press+Start+2P&family=Silkscreen&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-pending');
@@ -113,6 +113,25 @@
 
           <div id="work-window-grid" class="works-grid" inert>
                   <div class="works-list group/works">
+                    <a
+                      href="https://github.com/bh4vyyyya/Paws"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-row"
+                      data-work="paws"
+                      data-caption="Experimental AI agent built from scratch"
+                      data-mode="paper"
+                    >
+                      <span class="thumb-mat" aria-hidden="true">
+                        <img src="assets/paws.png" alt="" class="thumb-media thumb-media--paper">
+                      </span>
+                      <span class="work-meta">
+                        <span class="work-title">Paws</span>
+                        <span class="work-desc-mobile">Experimental AI agent built from scratch</span>
+                      </span>
+                      <span class="work-year">2026</span>
+                    </a>
+
                     <a
                       href="https://bh4vyyyya.github.io/TierPix/"
                       target="_blank"
@@ -235,9 +254,9 @@
 
                   <div class="works-preview-col" aria-live="polite">
                     <div class="preview-frame">
-                      <div id="preview-stage" class="preview-stage is-window"></div>
+                      <div id="preview-stage" class="preview-stage is-paper"></div>
                     </div>
-                    <p id="preview-caption" class="preview-caption">A random image tier rating platform</p>
+                    <p id="preview-caption" class="preview-caption">Experimental AI agent built from scratch</p>
                   </div>
           </div>
         </div>
@@ -281,6 +300,6 @@
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
