@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="color-scheme: dark;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building DDCET Prep 2027: an offline study planner for diploma students — Bhavya Asoriya</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141517' stroke='%23282a2e'/%3E%3Ccircle cx='16' cy='10' r='1.3' fill='%23e9e9e6'/%3E%3Ccircle cx='11' cy='14' r='1.2' fill='%23e9e9e6'/%3E%3Ccircle cx='21' cy='13' r='1.4' fill='%23ff4b3a'/%3E%3Ccircle cx='16' cy='17' r='1.4' fill='%23e9e9e6'/%3E%3Ccircle cx='12' cy='21' r='1.2' fill='%239b9b96'/%3E%3Ccircle cx='20' cy='21' r='1.3' fill='%23e9e9e6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=3">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-pending');
+      try {
+        const raw = sessionStorage.getItem('bhavyyyya-globe-handoff');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data && Date.now() - data.ts < 5000) {
+            document.documentElement.classList.add('intro-handoff');
+          }
+        }
+      } catch {}
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="site-brand">
+        <canvas
+          id="globe-canvas"
+          class="globe-canvas"
+          width="224"
+          height="224"
+          role="img"
+          tabindex="0"
+          aria-label="Interactive 3D particle globe — hover to pulse"
+        ></canvas>
+        <div class="brand-copy">
+          <a href="../../" class="brand">Bhavya Asoriya</a>
+          <p class="brand-sub">Computer Engineer &amp; CGI artist</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Blogs</a>
+        <a href="../../">Home</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <article class="section-block section-narrow blog-post">
+        <header class="blog-header">
+          <h1 class="blog-title">Building DDCET Prep 2027: an offline study planner for diploma students</h1>
+          <p class="blog-meta"><em>003 — 26 December 2026 · By bh4vyyyya</em></p>
+        </header>
+
+        <div class="blog-body">
+          <p>Preparing for DDCET while finishing a diploma is a juggling act. There are two sections to cover, college work still to do, and one question every evening: what should I study now?</p>
+
+          <p>I wanted an app that answers that question and then gets out of the way. So I started building DDCET Prep 2027, an Android study planner for Gujarat diploma engineering students.</p>
+
+          <p><strong>One clear task at a time</strong></p>
+
+          <p>The app opens on a Today screen with the exam countdown, the day’s progress and one highlighted “Up next” task. Behind it is a plan built from topic weightage, your confidence in each topic and the hours you can give each day.</p>
+
+          <p>Weightage matters more than it looks. In BE-02, the language and communication topics together make up half the section, which is easy to miss if you only practise maths.</p>
+
+          <p><strong>What it does</strong></p>
+          <ul class="blog-status">
+            <li>Tracks BE-01 and BE-02 topics from “Not started” to “Mastered”.</li>
+            <li>Schedules revision 1, 3, 7 and 21 days after you finish a study session.</li>
+            <li>Includes a focus timer, a calendar, progress charts and reminders with quiet hours.</li>
+            <li>Keeps your schedule in a JSON file that you can export, edit and import.</li>
+          </ul>
+
+          <p><strong>Offline on purpose</strong></p>
+
+          <p>The app has no internet permission, ads or analytics. There is no real account either: you continue as a guest, and an optional display name stays on your phone. A study planner shouldn’t need your personal data to tell you to revise trigonometry.</p>
+
+          <p><strong>How I built it</strong></p>
+
+          <p>I used Java and XML layouts, a Room database for progress and Android alarms for reminders. I worked with an AI coding agent, giving it a detailed prompt that set the features and the safety rules: stay inside the project folder, commit no secrets and keep the app offline.</p>
+
+          <p>The lesson for me was that a good prompt reads like a specification. “Make a study app” leaves almost everything to chance. Listing the screens, the data format and what “done” means gives you something you can check.</p>
+
+          <p><strong>Where it stands</strong></p>
+
+          <p>This is a test build, not a finished product. The exam date in the app is a placeholder marked as expected, so check ACPC notices for the real one. Next on my list is restoring automated checks on GitHub and testing on more phones.</p>
+
+          <p>The code is on <a href="https://github.com/bh4vyyyya/DDCET-Prep-2027" target="_blank" rel="noopener noreferrer" class="blog-serif-link">GitHub</a>. If you’re preparing for DDCET, try building it and tell me what gets in your way.</p>
+
+          <p class="blog-sign">— Bhavya</p>
+        </div>
+
+        <a href="../" class="archive-link">← All posts</a>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-links">
+        <a href="mailto:bhavyyyya30@gmail.com">bhavyyyya30@gmail.com</a>
+        <a href="https://github.com/bh4vyyyya" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://en.wikipedia.org/wiki/Maharaja_Sayajirao_University_of_Baroda" target="_blank" rel="noopener noreferrer">MSU</a>
+      </p>
+      <p class="footer-meta">
+        <span class="lang-active">EN</span>
+        <span>© 2026 Bhavya Asoriya</span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="../../script.js?v=3"></script>
+</body>
+</html>
